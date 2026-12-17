@@ -1,21 +1,27 @@
+---
+const year = new Date().getFullYear();
+---
 <footer class="site-footer">
-  <p>&copy; {new Date().getFullYear()} Kristen Sauer. All rights reserved.</p>
+  <div class="container site-footer__inner">
+    <p class="site-footer__name">Kristen Sauer</p>
+    <p>
+      <a href="mailto:kristenasauer@gmail.com">kristenasauer@gmail.com</a>
+    </p>
+    <p class="site-footer__small">&copy; {year} Kristen Sauer. All rights reserved.</p>
+  </div>
 </footer>
 
 <style>
   .site-footer {
-    width: 100vw;
-    margin-top: 4rem;
-    margin-left: calc(50% - 50vw);
-    margin-bottom: calc(50% - 50vw);
-    padding: 4.5rem 0;
-    color: var(--background);
-    text-align: center;
-    background: var(--text);
+    margin-top: var(--space-6);
+    padding-block: var(--space-5);
+    background: var(--ink);
+    color: var(--paper);
   }
-
-  .site-footer p {
-    margin: 0;
-    font-size: 1.0rem;
-  }
+  .site-footer__inner { display: grid; gap: var(--space-1); }
+  .site-footer__name { font: 700 var(--step-2)/1.1 var(--font-display); }
+  .site-footer a { color: var(--paper); }
+  .site-footer a:hover { color: var(--butter); }
+  .site-footer :focus-visible { outline-color: var(--paper); }
+  .site-footer__small { margin-top: var(--space-3); font-size: var(--step--1); opacity: 0.85; }
 </style>

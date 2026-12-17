@@ -1,0 +1,50 @@
+---
+// A single half-filled circle works for both states, so the icon never
+// disagrees with the theme. State is conveyed with aria-pressed.
+---
+<button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+  <span class="visually-hidden">Dark theme</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+    <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" />
+  </svg>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const isDark = () =>
+    root.dataset.theme ? root.dataset.theme === 'dark' : media.matches;
+
+  const sync = () => button?.setAttribute('aria-pressed', String(isDark()));
+
+  button?.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+    sync();
+  });
+
+  media.addEventListener('change', sync);
+  sync();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;   /* 44px target, above the 24px AA minimum */
+    height: 2.75rem;
+    padding: 0;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .theme-toggle:hover { background: var(--butter); color: var(--on-fill); }
+  .theme-toggle svg { width: 1.5rem; height: 1.5rem; }
+</style>

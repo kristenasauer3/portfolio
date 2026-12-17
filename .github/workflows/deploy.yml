@@ -20,19 +20,15 @@ jobs:
     steps:
       - name: Checkout your code
         uses: actions/checkout@v4
-
       - name: Setup Node.js workspace
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
-
       - name: Install website packages
         run: npm ci
-
       - name: Build Astro site assets
         run: npm run build
-
       - name: Upload site artifacts
         uses: actions/upload-pages-artifact@v3
         with:

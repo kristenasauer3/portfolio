@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import projects from '../../data/projects.json';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+<BaseLayout title={`${project.title} | Kristen Sauer`} description={project.description}>
+  <article class="container section">
+    <h1>{project.title}</h1>
+    <p>{project.description}</p>
+    <p>Placeholder. We'll rebuild the case study template next.</p>
+  </article>
+</BaseLayout>
